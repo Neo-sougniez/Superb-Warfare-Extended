@@ -19,3 +19,12 @@ repositories { mavenCentral() }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.4.29' }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 jar.finalizedBy('reobfJar')
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://thedarkcolour.github.io/KotlinForForge/' }
+}
+dependencies {
+    implementation fg.deobf('maven.modrinth:Cd3DYqzn:81Iyv9ao')
+    implementation 'thedarkcolour:kotlinforforge:4.11.0'
+}
