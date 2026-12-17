@@ -1,9 +1,7 @@
-# Superb Warfare Extended
-
-Extension Minecraft Forge 1.20.1, Java 17. Projet en développement.
-
-## Validation
-La CI compile le projet. Le démarrage GameTest reste à valider. Aucun véhicule ni équipement n'est encore implémenté. La dépendance Superb Warfare 0.8.9.2 est déclarée ; compilation et démarrage à valider. Les ressources graphiques originales ne sont pas redistribuées.
-
-## Développement
-Gradle 8.8 : `gradle build`, puis `gradle runGameTestServer`.
+# Superb Warfare Extended — truck V2
+Requires Superb Warfare 0.8.9.2, Forge 1.20.1 and its dependencies.
+V2 enhances the original truck rather than registering a duplicate.
+Spawn: /summon superbwarfare:truck
+Use native driving controls and inventory. Right-click with coal/charcoal or lava to refuel, iron ingot to repair. Creative driver gets automatic energy. Driver action bar displays speed, energy and health.
+Old swe:transport_truck prototype is retired; back up worlds before updating.
+No original models or textures are redistributed. In-game testing pending.
