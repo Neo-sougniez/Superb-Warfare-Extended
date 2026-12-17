@@ -18,3 +18,10 @@ mandatory=true
 versionRange="[1.20.1,1.20.2)"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.swe]]
+modId="superbwarfare"
+mandatory=true
+versionRange="[0.8.9.2,0.8.9.3)"
+ordering="AFTER"
+side="BOTH"
