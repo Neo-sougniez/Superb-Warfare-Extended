@@ -25,6 +25,10 @@ public class TruckEntity extends Entity {
         tag.put("Cargo", cargo.createTag());
     }
     @Override protected boolean canAddPassenger(Entity passenger) { return getPassengers().size() < 2; }
+    @Override public LivingEntity getControllingPassenger() {
+        return getFirstPassenger() instanceof LivingEntity living ? living : null;
+    }
+    @Override public boolean isControlledByLocalInstance() { return !level().isClientSide; }
     @Override public boolean isPickable() { return !isRemoved(); }
     @Override public boolean isPushable() { return true; }
     @Override public InteractionResult interact(Player player, InteractionHand hand) {
@@ -32,6 +36,7 @@ public class TruckEntity extends Entity {
         if (stack.is(Items.COAL) || stack.is(Items.LAVA_BUCKET)) {
             if (!level().isClientSide && fuel < 24000) {
                 fuel = Math.min(24000, fuel + (stack.is(Items.COAL) ? 1600 : 12000));
+                player.displayClientMessage(Component.literal("Carburant : " + fuel + " / 24000"), true);
                 if (!player.getAbilities().instabuild) {
                     if (stack.is(Items.LAVA_BUCKET)) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
                     else stack.shrink(1);
@@ -53,13 +58,13 @@ public class TruckEntity extends Entity {
         if (level().isClientSide) return;
         Vec3 v = getDeltaMovement();
         double x = 0, z = 0;
-        if (getFirstPassenger() instanceof Player p && fuel > 0) {
+        if (getFirstPassenger() instanceof Player p && (fuel > 0 || p.getAbilities().instabuild)) {
             setYRot(p.getYRot());
             double forward = p.zza * 0.24;
             double angle = Math.toRadians(getYRot());
             x = -Math.sin(angle) * forward;
             z = Math.cos(angle) * forward;
-            if (Math.abs(forward) > 0.01) fuel--;
+            if (Math.abs(forward) > 0.01 && !p.getAbilities().instabuild) fuel--;
         }
         setDeltaMovement(x, Math.max(-1.5, v.y - 0.08), z);
         move(MoverType.SELF, getDeltaMovement());
